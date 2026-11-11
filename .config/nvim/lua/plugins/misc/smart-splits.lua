@@ -9,18 +9,20 @@ return {
 			{ "<C-l>", ":lua require('smart-splits').move_cursor_right()<CR>", silent = true },
 		},
 		opts = {
-			at_edge = function(opts)
-				if opts.mux == nil then
-					-- Most likely in mistty -
-					local dir_map = {
-						left = "left",
-						right = "right",
-						up = "up",
-						down = "down",
-					}
-					os.execute("mistty-cli pane focus --format quiet --direction " .. dir_map[opts.direction])
-				end
-			end,
+			move = {
+				at_edge = function(opts)
+					if opts.mux == nil then
+						-- Most likely in mistty -
+						local dir_map = {
+							left = "left",
+							right = "right",
+							up = "up",
+							down = "down",
+						}
+						os.execute("mistty-cli pane focus --format quiet --direction " .. dir_map[opts.direction])
+					end
+				end,
+			},
 		},
 	},
 }
