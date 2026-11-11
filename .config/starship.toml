@@ -37,11 +37,11 @@ truncation_symbol = "…/"
 
 [git_branch]
 symbol = ""
-style = "bg:#a3be8c fg:black"
+style = "bg:#a3be8c fg:#434c5d"
 format = '[ $symbol $branch ]($style)'
 
 [git_status]
-style = "bg:#a3be8c fg:black"
+style = "bg:#a3be8c fg:#434c5d"
 format = '[$all_status$ahead_behind ]($style)'
 
 [time]
