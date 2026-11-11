@@ -62,8 +62,9 @@ return {
 
 	{
 		-- Automatically set the indent width based on what is already used in the file
-		"tpope/vim-sleuth",
-		event = { "LazyFile" },
+		"nmac427/guess-indent.nvim",
+		lazy = false,
+		opts = {},
 	},
 
 	{

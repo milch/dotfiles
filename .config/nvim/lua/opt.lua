@@ -1,4 +1,5 @@
 vim.opt.tabstop = 2
+vim.opt.shiftwidth = 0 -- Follow tabstop
 vim.opt.expandtab = false
 
 -- Smart indentation of lines
