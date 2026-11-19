@@ -242,8 +242,8 @@ weather = true
 
 [statusBar]
 showAppNames = false
-showIcon = true
-showWorkspaceName = false
+showIcon = false
+showWorkspaceName = true
 useWorkspaceId = false
 
 [statusMenu]
