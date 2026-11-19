@@ -188,7 +188,6 @@
     onActivation.cleanup = "zap";
     taps = [
       "cormacrelf/tap"
-      "xcodesorg/made"
     ];
     brews = [
       "coreutils"
@@ -200,10 +199,7 @@
       "libyaml" # Dependency for ruby-build (mise)
       "ncurses"
       "xcode-build-server"
-      {
-        name = "xcodesorg/made/xcodes";
-        trusted = true;
-      }
+      "xcodes"
     ];
     masApps = {
       "Amphetamine" = 937984704;
