@@ -993,7 +993,7 @@ binding = "Control+Option+End"
 id = "moveColumnToLast"
 
 [[hotkeys]]
-binding = "Unassigned"
+binding = "Option+Command+T"
 id = "toggleColumnTabbed"
 
 [[hotkeys]]
