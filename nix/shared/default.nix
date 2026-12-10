@@ -227,6 +227,7 @@
       "karabiner-elements"
       "obsidian"
       "omniwm"
+      "plexamp"
       "provisionql"
       "rocket"
       "sf-symbols"
