@@ -1,8 +1,11 @@
 update-everything: update-nix update-brew
 
+rebuild:
+				sudo darwin-rebuild switch  --flake .
+
 update-nix:
 				nix flake update
-				sudo darwin-rebuild switch  --flake .
+				just rebuild
 
 update-brew:
 				brew update
