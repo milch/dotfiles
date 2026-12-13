@@ -144,7 +144,7 @@ in
         path = .config/karabiner/karabiner.json
 
         # OmniWM (the UI writes to this - unison works better than HM for this)
-        path = .config/omniwm/settings.toml
+        path = .config/omniwm/settings.luau
 
         ignore = Name {.DS_Store}
       '';
