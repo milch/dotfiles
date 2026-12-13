@@ -71,7 +71,7 @@ in
     "prusaslicer"
     "readest"
     "steam"
-    "topaz-photo-ai"
+    "topaz-photo"
     "ungoogled-chromium"
     "utm"
     "vlc"
