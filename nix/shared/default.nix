@@ -197,6 +197,7 @@
       }
       "libomp" # Dependency for codediff
       "libyaml" # Dependency for ruby-build (mise)
+      "mole"
       "ncurses"
       "xcode-build-server"
       "xcodes"
