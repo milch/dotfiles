@@ -57,6 +57,8 @@
     starpls
     starship
     stylua
+    swiftformat
+    swiftlint
     tailwindcss-language-server
     tealdeer
     tectonic
@@ -69,6 +71,7 @@
     vscode-langservers-extracted
     vtsls
     wget
+    xcodegen
     yamllint
     zig
     zls
