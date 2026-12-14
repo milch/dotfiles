@@ -145,6 +145,13 @@ in
 
         # OmniWM (the UI writes to this - unison works better than HM for this)
         path = .config/omniwm/settings.luau
+        # Shell bar config + custom widgets. shell/default is the stock bundle
+        # OmniWM manages itself (hash manifest), omniwm.d.luau is generated
+        # type definitions, shell.toml is the pre-luau leftover.
+        path = .config/omniwm/shell
+        ignore = Path .config/omniwm/shell/default
+        ignore = Path .config/omniwm/shell/omniwm.d.luau
+        ignore = Path .config/omniwm/shell/shell.toml
 
         ignore = Name {.DS_Store}
       '';
