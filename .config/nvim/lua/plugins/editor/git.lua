@@ -29,8 +29,20 @@ return {
 				map("<leader>gD", function() gs.diffthis("~") end, "Diff This ~")
 				-- stylua: ignore end
 
-				map("[h", gs.prev_hunk, "Previous Hunk")
-				map("]h", gs.next_hunk, "Next Hunk")
+				-- gitsigns can attach after codediff and take over these keys, so
+				-- hand off to codediff inside its tab
+				local function nav(name)
+					return function()
+						local lifecycle = package.loaded["codediff.ui.lifecycle"]
+						if lifecycle and lifecycle.get_session(vim.api.nvim_get_current_tabpage()) then
+							require("codediff")[name]()
+						else
+							gs[name]()
+						end
+					end
+				end
+				map("[h", nav("prev_hunk"), "Previous Hunk")
+				map("]h", nav("next_hunk"), "Next Hunk")
 			end,
 		},
 	},
@@ -38,6 +50,15 @@ return {
 		"esmuellert/codediff.nvim",
 		cmd = "CodeDiff",
 		build = "./build.sh",
+		opts = {
+			keymaps = {
+				view = {
+					-- Same keys as gitsigns, keeping the codediff defaults too
+					next_hunk = { "]h", "]c" },
+					prev_hunk = { "[h", "[c" },
+				},
+			},
+		},
 		-- stylua: ignore
 		keys = {
 			{ "<leader>dd", "<cmd>CodeDiff<cr>",          desc = "Diff: All uncommitted changes" },
