@@ -92,6 +92,9 @@ content_padding_y = [12, 0]
 # stays centered within the surface. Maps to ghostty window-padding-balance.
 content_padding_balance = true
 
+[ui.toolbar]
+show = false
+
 # ─── Ghostty passthrough ─────────────────────────────────────────────────────
 # Any ghostty config key placed under [ghostty] is forwarded verbatim to
 # libghostty. Keys use ghostty's kebab-case names exactly as they appear in
