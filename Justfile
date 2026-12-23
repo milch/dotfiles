@@ -37,3 +37,7 @@ tiptap-debug:
 # Record a guided set of touches for tuning the gesture helper
 tiptap-record file="/tmp/tiptap-touches.csv":
 				~/Applications/TipTap.app/Contents/MacOS/tiptap --record {{file}}
+
+# The same, with a palm resting on the trackpad
+tiptap-record-palm file="/tmp/tiptap-palm.csv":
+				~/Applications/TipTap.app/Contents/MacOS/tiptap --record {{file}} --palm

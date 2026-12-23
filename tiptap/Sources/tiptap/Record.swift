@@ -4,8 +4,12 @@ import TipTapCore
 
 /// Saves labeled raw touches for tuning. Key presses are not recorded, only
 /// the time since the last one.
-func record(to path: String, _ multitouch: Multitouch) {
-  let phases: [(label: String, prompt: String)] = [
+func record(to path: String, palm: Bool, _ multitouch: Multitouch) {
+  let phases: [(label: String, prompt: String)] = palm ? [
+    ("palm-left", "Palm resting, tip-tap LEFT. Lift and replace your hand now and then"),
+    ("palm-right", "Palm resting, tip-tap RIGHT. Lift and replace your hand now and then"),
+    ("palm-other", "Palm resting, NO tip-taps: move, scroll, click, swipe"),
+  ] : [
     ("left", "Tip-tap LEFT, about once a second"),
     ("right", "Tip-tap RIGHT, about once a second"),
     ("scroll", "Scroll and move the pointer as usual"),

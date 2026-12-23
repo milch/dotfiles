@@ -30,7 +30,7 @@ final class TipTapTests: XCTestCase {
 
   func testFingersLandingTogetherAreNotATap() {
     XCTAssertEqual(feed([(0, rest + [left]), (0.1, rest)]), [])
-    XCTAssertEqual(feed([(1, []), (2, rest), (2.03, rest + [left]), (2.1, rest)]), [.rejected(.restTooShort)])
+    XCTAssertEqual(feed([(1, []), (2, rest), (2.01, rest + [left]), (2.1, rest)]), [.rejected(.restTooShort)])
   }
 
   func testSwipeIsRejected() {

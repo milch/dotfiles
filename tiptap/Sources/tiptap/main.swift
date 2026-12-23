@@ -4,6 +4,7 @@ import TipTapCore
 // Rest two fingers and tap a third to their left/right -> previous/next tab, four-finger click -> close tab.
 // --debug prints what is recognized without sending keys or blocking clicks.
 // --record FILE walks through a few gestures and saves the raw touches as CSV.
+// Add --palm to record tip-taps with a palm resting on the trackpad.
 // --replay FILE runs a recording through the recognizer.
 
 let debug = CommandLine.arguments.contains("--debug")
@@ -26,7 +27,6 @@ struct Shortcut {
 final class Gestures {
   private var trackpads: [Multitouch.Device: (state: TrackpadState, seen: TimeInterval)] = [:]
   private var swallowing = false
-  private var lastSent: TimeInterval = 0
   private var warnedUnreadable = false
   private var tap: CFMachPort?
   private var monitor: Any?
@@ -53,24 +53,12 @@ final class Gestures {
   private func handle(_ outcome: TipTapRecognizer.Outcome?) {
     switch outcome {
     case let .fired(direction):
-      if isTyping {
-        if debug { log("ignored tiptap \(direction): typing") }
-      } else {
-        send(direction == .left ? .previousTab : .nextTab, for: "tiptap \(direction)")
-      }
+      send(direction == .left ? .previousTab : .nextTab, for: "tiptap \(direction)")
     case let .rejected(reason):
       if debug { log("rejected: \(reason)") }
     case nil:
       break
     }
-  }
-
-  /// A second guard next to palm detection. macOS reveals key presses only
-  /// about 0.5 s late, so a shorter limit would never match. Our own key
-  /// events don't count.
-  private var isTyping: Bool {
-    let sinceKey = CGEventSource.secondsSinceLastEventType(.combinedSessionState, eventType: .keyDown)
-    return sinceKey < 0.8 && abs((now - sinceKey) - lastSent) > 0.05
   }
 
   private func send(_ shortcut: Shortcut, for gesture: String) {
@@ -84,7 +72,6 @@ final class Gestures {
       event?.flags = shortcut.flags
       event?.post(tap: .cgSessionEventTap)
     }
-    lastSent = now
   }
 
   // MARK: Clicks
@@ -172,7 +159,7 @@ func run() {
 if let index = CommandLine.arguments.firstIndex(of: "--replay"), CommandLine.arguments.count > index + 1 {
   replay(CommandLine.arguments[index + 1])
 } else if let index = CommandLine.arguments.firstIndex(of: "--record"), CommandLine.arguments.count > index + 1 {
-  record(to: CommandLine.arguments[index + 1], multitouch)
+  record(to: CommandLine.arguments[index + 1], palm: CommandLine.arguments.contains("--palm"), multitouch)
 } else if debug {
   run()
 } else {

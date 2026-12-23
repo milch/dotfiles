@@ -43,9 +43,9 @@ public struct TipTapRecognizer {
     }
   }
 
-  /// Both resting fingers must be down this long first. Swipes and clicks land
-  /// all fingers nearly together.
-  public static let minRest = 0.1
+  /// Both resting fingers must be down this long first. Recorded swipes land
+  /// their fingers within about 0.01 s, the quickest tip-taps 0.04 s apart.
+  public static let minRest = 0.03
   /// A longer third touch is a rest or a swipe.
   public static let maxTap = 0.25
   /// How far any finger may drift during the tap.
