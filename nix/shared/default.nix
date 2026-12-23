@@ -1,4 +1,4 @@
-{ pkgs, lib, ... }:
+{ config, pkgs, lib, ... }:
 
 {
   nixpkgs.config.allowUnfreePredicate =
@@ -127,6 +127,35 @@
         </plist>
       '';
     };
+    # Trackpad gestures, built separately with `just tiptap`
+    "dotfiles.tiptap.plist" = {
+      enable = true;
+      text = ''
+        <?xml version="1.0" encoding="UTF-8"?>
+        <!DOCTYPE plist PUBLIC "-//Apple Computer//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+        <plist version="1.0">
+          <dict>
+            <key>Label</key>
+            <string>dotfiles.tiptap</string>
+            <key>ProgramArguments</key>
+            <array>
+              <string>/Users/${config.system.primaryUser}/Applications/TipTap.app/Contents/MacOS/tiptap</string>
+            </array>
+            <key>RunAtLoad</key>
+            <true/>
+            <key>KeepAlive</key>
+            <dict>
+              <key>SuccessfulExit</key>
+              <false/>
+            </dict>
+            <key>ProcessType</key>
+            <string>Interactive</string>
+            <key>StandardErrorPath</key>
+            <string>/tmp/tiptap.log</string>
+          </dict>
+        </plist>
+      '';
+    };
   };
 
   system.defaults.NSGlobalDomain = {
@@ -218,7 +247,6 @@
       "alfred"
       "apparency"
       "arq"
-      "bettertouchtool"
       "codex"
       "dash"
       "fantastical"

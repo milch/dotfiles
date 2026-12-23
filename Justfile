@@ -25,3 +25,15 @@ gc-mise:
 
 preview-zap:
 				nix eval --raw .#darwinConfigurations.Auri.config.homebrew.brewfile | HOMEBREW_NO_AUTO_UPDATE=1 brew bundle cleanup --zap --file=-
+
+# Build and install the trackpad gesture helper
+tiptap:
+				./tiptap/install.sh
+
+# Print recognized gestures without acting on them
+tiptap-debug:
+				~/Applications/TipTap.app/Contents/MacOS/tiptap --debug
+
+# Record a guided set of touches for tuning the gesture helper
+tiptap-record file="/tmp/tiptap-touches.csv":
+				~/Applications/TipTap.app/Contents/MacOS/tiptap --record {{file}}
