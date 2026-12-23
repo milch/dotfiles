@@ -1,4 +1,9 @@
-{ config, pkgs, lib, ... }:
+{
+  config,
+  pkgs,
+  lib,
+  ...
+}:
 
 {
   nixpkgs.config.allowUnfreePredicate =
@@ -256,6 +261,10 @@
       "ghostty"
       "handy"
       "homerow"
+      {
+        name = "milch/mistty/mistty";
+        trusted = true;
+      }
       "istat-menus"
       "karabiner-elements"
       "obsidian"
